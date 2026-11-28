@@ -16,7 +16,7 @@ const PRESS_MENTIONS = [
     title: "Back on County FM",
     date: "November 26, 2026",
     type: "Radio",
-    url: "https://www.993countyfm.ca/podcast/?source=69473&mp3=podcast.993countyfm.ca:8000/Archive/CountyFM-Archive_2026-11-26_Thu_13.mp3",
+    url: "https://www.993countyfm.ca/podcast/?source=69473&mp3=podcast.993countyfm.ca:8000/Archive/CountyFM-Archive_2026-11-26_Thu_12.mp3",
   },
   {
     outlet: "Picton Farmers Market",

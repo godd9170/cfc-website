@@ -118,7 +118,7 @@ export default function LandingPage() {
               Your browser does not support the audio element.
             </audio>
             <a
-              href="https://www.993countyfm.ca/podcast/?source=69473&mp3=podcast.993countyfm.ca:8000/Archive/CountyFM-Archive_2026-11-26_Thu_13.mp3"
+              href="https://www.993countyfm.ca/podcast/?source=69473&mp3=podcast.993countyfm.ca:8000/Archive/CountyFM-Archive_2026-11-26_Thu_12.mp3"
               target="_blank"
               rel="noreferrer"
               className="text-sm font-medium text-[#2F5D50] hover:underline"
