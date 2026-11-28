@@ -106,7 +106,8 @@ export default function LandingPage() {
             </h3>
             <p className="mb-3 text-sm leading-6 text-[#5f5244]">
               We returned to County 99.3 FM on November 26, 2026 for another
-              conversation about the collective.
+              conversation about the collective with Cheryl McLellan of the
+              County Grapevine.
             </p>
             <audio
               controls
