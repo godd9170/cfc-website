@@ -2,7 +2,7 @@
 // `a` is a full assumptions object (see PARAMS in ./config), `modules` maps
 // module id → unit count. Annual figures unless the name says otherwise.
 
-import { MODULES, CAPEX_CATEGORIES, ARCHETYPES, WHOLESALE_SEGMENTS, scenarioAssumptions, scenarioModules } from './config.js'
+import { MODULES, CAPEX_CATEGORIES, WHOLESALE_SEGMENTS } from './config.js'
 
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 const WEEKS = 52
@@ -134,19 +134,16 @@ export function computeCore(a, modules, capex = computeCapex(a, modules), capaci
   })
 
   // Monthly income
-  const storageRental = a.storageRentableShare * a.storageOccupancy *
-    (capacity.pallets.cold * a.storageRateCold + capacity.pallets.frozen * a.storageRateFrozen + capacity.pallets.dry * a.storageRateDry)
   const income = {
     marketplace: marketplaceFees / 12,
     retail: retailGrossProfit / 12,
     onsite: onsiteMargin / 12,
-    storage: storageRental,
     wholesale: wholesaleIncome / 12,
     processing: capacity.kitchenHours * a.kitchenRate,
     services: services.reduce((s, x) => s + x.feesMonthly, 0),
   }
   const tradingIncome = income.marketplace + income.retail + income.onsite
-  const serviceIncome = income.storage + income.wholesale + income.processing + income.services
+  const serviceIncome = income.wholesale + income.processing + income.services
 
   // Monthly operating costs
   const ordersMonthly = (marketplaceOrdersWeekly * WEEKS) / 12
@@ -291,7 +288,7 @@ export function computeFlags(a, modules, core, capacity) {
   return flags
 }
 
-// ── Helpers for charts, scenario comparison and the network ─────────────────
+// ── Helpers for charts ──────────────────────────────────────────────────────
 
 export function sweepOrders(a, modules, maxOrders, steps = 60) {
   const capex = computeCapex(a, modules)
@@ -300,32 +297,4 @@ export function sweepOrders(a, modules, maxOrders, steps = 60) {
     const orders = (maxOrders * i) / steps
     return { orders, ...computeCore({ ...a, householdOrdersWeekly: orders }, modules, capex, capacity) }
   })
-}
-
-export function terminalPopulation(t, a) {
-  return t.archetype === 'pec' ? a.population : (ARCHETYPES.find(x => x.id === t.archetype)?.population ?? 0)
-}
-
-// Each region's terminal is either the configuration built above ('current')
-// or one of the scenario presets, e.g. every new region opening as a Starter.
-export function computeNetwork(a, modules, terminals) {
-  const rows = terminals.map(t => {
-    const stage = t.archetype === 'pec' ? 'current' : (t.stage ?? 'current')
-    const baseA = stage === 'current' ? a : scenarioAssumptions(stage)
-    const mods = stage === 'current' ? modules : scenarioModules(stage)
-    const population = terminalPopulation(t, a)
-    // Planned new households apply to the PEC pilot only. Other regions scale
-    // weekly orders by population: the same share of households ordering.
-    const pec = t.archetype === 'pec'
-    const householdOrdersWeekly = pec ? baseA.householdOrdersWeekly : baseA.householdOrdersWeekly * (population / a.population)
-    const m = computeModel({ ...baseA, population, householdOrdersWeekly, newHouseholds: pec ? a.newHouseholds : 0 }, mods)
-    return { ...t, stage, population, regionalSpend: m.regionalSpend, annualSales: m.annualSales, capex: m.capex.total, surplus: m.surplus }
-  })
-  return {
-    rows,
-    population: rows.reduce((s, r) => s + r.population, 0),
-    demand: rows.reduce((s, r) => s + r.regionalSpend, 0),
-    sales: rows.reduce((s, r) => s + r.annualSales, 0),
-    investment: rows.reduce((s, r) => s + r.capex, 0),
-  }
 }

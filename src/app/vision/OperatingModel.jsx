@@ -102,7 +102,7 @@ export default function OperatingModel() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <dl className="grid grid-cols-2 content-start gap-3" aria-live="polite">
           <Stat label="Retained trading income" term="retained" value={`${fmtCad(model.tradingIncome)}`} sub="per month · consignment share, wholesale & on-site" />
-          <Stat label="Net service income" value={fmtCad(model.serviceIncome)} sub="per month · wholesale, storage & producer services" />
+          <Stat label="Net service income" value={fmtCad(model.serviceIncome)} sub="per month · wholesale, kitchen & producer services" />
           <Stat label="Operating costs" term="opex" value={fmtCad(model.operatingCosts)} sub={<>per month, including the facility lease · <a href="#cost-breakdown" className="font-semibold text-[#2F5D50] hover:underline">see breakdown</a></>} />
           <Stat label={model.surplus >= 0 ? 'Operating surplus' : 'Operating deficit'} term="surplus" value={fmtCad(model.surplus)} sub="per month, pre-tax" tone={surplusTone} />
           <div className="col-span-2">

@@ -10,7 +10,6 @@ import MarketSimulator from './MarketSimulator'
 import CustomerSegments from './CustomerSegments'
 import ModuleFootprints from './ModuleFootprints'
 import OperatingModel from './OperatingModel'
-import NetworkScale from './NetworkScale'
 import { Disclaimer, ScenarioToolbar } from './ui'
 import './vision.css'
 
@@ -181,21 +180,6 @@ export default function VisionPage() {
           <OperatingModel />
         </Section>
 
-        {/* H — Network */}
-        <Section
-          id="network"
-          index="06"
-          eyebrow="Scale the network, not the facility"
-          title="A replicable unit of regional food infrastructure"
-          intro={<>
-            <p>The objective is not to build increasingly enormous food distribution centres, nor to scatter many small ones across a single county. It is to develop a replicable unit of regional food infrastructure: one terminal per agricultural region, sized to that region’s demand, adapted to local conditions and interconnected with neighbouring regions.</p>
-            <p>Prince Edward County would have one terminal: the pilot. Its job is to test the model in the open, so that other communities can decide whether, and how, to build their own.</p>
-            <p>Each terminal could prioritize its regional producers while exchanging products with other terminals where climate, seasonality or agricultural specialization make sense.</p>
-            <p className="font-amatic text-4xl font-bold leading-tight text-[#3F3228] md:text-5xl">Local first. Regional second. Global when necessary.</p>
-          </>}
-        >
-          <NetworkScale />
-        </Section>
       </VisionProvider>
 
       {/* J — Closing */}

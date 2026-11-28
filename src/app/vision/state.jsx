@@ -1,24 +1,21 @@
 'use client'
 
 // Shared state for every simulator on /vision: the terminal builder, market
-// simulator, operating model and network all read and write one store, so a
+// simulator and operating model all read and write one store, so a
 // change in one is reflected everywhere. State persists to localStorage and
 // can be shared as a ?s= URL. Nothing is sent to a server.
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState } from 'react'
-import { ARCHETYPES, DEFAULTS, DEFAULT_MODULES, MAX_TERMINALS, MODULE_BY_ID, PARAMS, SCENARIOS, scenarioAssumptions, scenarioModules } from './model/config.js'
+import { DEFAULTS, DEFAULT_MODULES, MODULE_BY_ID, PARAMS, SCENARIOS, scenarioAssumptions, scenarioModules } from './model/config.js'
 import { clamp, computeModel } from './model/calc.js'
 
 const STORAGE_KEY = 'cfc-vision-scenario-v1'
-const STAGES = ['current', ...SCENARIOS.map(s => s.id)]
-const DEFAULT_NETWORK = [{ id: 1, archetype: 'pec' }]
 
 const initialState = () => ({
   scenario: 'base',
   customized: false,
   a: { ...DEFAULTS },
   modules: { ...DEFAULT_MODULES },
-  network: DEFAULT_NETWORK,
 })
 
 function sanitizeParam(key, value) {
@@ -44,12 +41,7 @@ function sanitize(raw) {
   for (const [k, v] of Object.entries(raw.a ?? {})) if (k in PARAMS) a[k] = sanitizeParam(k, v)
   const modules = scenarioModules(scenario)
   for (const [k, v] of Object.entries(raw.modules ?? {})) if (MODULE_BY_ID[k]) modules[k] = sanitizeModule(k, v)
-  const ids = new Set(ARCHETYPES.map(x => x.id))
-  const extra = (Array.isArray(raw.network) ? raw.network : [])
-    .filter(t => ids.has(t?.archetype))
-    .slice(0, MAX_TERMINALS - 1)
-    .map((t, i) => ({ id: i + 2, archetype: t.archetype, stage: STAGES.includes(t.stage) ? t.stage : 'starter' }))
-  return { scenario, customized: false, a, modules, network: [DEFAULT_NETWORK[0], ...extra] }
+  return { scenario, customized: false, a, modules }
 }
 
 // "Customized" means the state no longer matches its scenario preset.
@@ -82,19 +74,6 @@ function baseReducer(s, act) {
       return { ...s, modules: scenarioModules(s.scenario) }
     case 'resetAll':
       return initialState()
-    case 'addTerminal': {
-      if (s.network.length >= MAX_TERMINALS) return s
-      const id = Math.max(...s.network.map(t => t.id)) + 1
-      return { ...s, network: [...s.network, { id, archetype: act.archetype ?? 'ruralCounty', stage: STAGES.includes(act.stage) ? act.stage : 'starter' }] }
-    }
-    case 'removeTerminal':
-      return { ...s, network: s.network.filter(t => t.id !== act.id || t.archetype === 'pec') }
-    case 'terminalArchetype':
-      return { ...s, network: s.network.map(t => (t.id === act.id && t.archetype !== 'pec' ? { ...t, archetype: act.archetype } : t)) }
-    case 'terminalStage':
-      return { ...s, network: s.network.map(t => (t.id === act.id && t.archetype !== 'pec' && STAGES.includes(act.stage) ? { ...t, stage: act.stage } : t)) }
-    case 'resetNetwork':
-      return { ...s, network: DEFAULT_NETWORK }
     case 'load':
       return sanitize(act.state)
     default:
@@ -108,7 +87,7 @@ function encode(s) {
   const a = Object.fromEntries(Object.entries(s.a).filter(([k, v]) => preset[k] !== v))
   const presetModules = scenarioModules(s.scenario)
   const modules = Object.fromEntries(Object.entries(s.modules).filter(([k, v]) => presetModules[k] !== v))
-  const payload = { scenario: s.scenario, customized: s.customized, a, modules, network: s.network.slice(1).map(t => ({ archetype: t.archetype, stage: t.stage })) }
+  const payload = { scenario: s.scenario, customized: s.customized, a, modules }
   return btoa(JSON.stringify(payload)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 }
 

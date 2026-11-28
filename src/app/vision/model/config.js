@@ -116,7 +116,7 @@ export const MODULES = [
     lean: { containers: REEFER, refrigeration: 2500, electricalPlumbing: 3000 }, // used working reefer, serviced
     monthly: { energy: 550 },
     capacity: { coldWeekly: 14000, coldPallets: 16 },
-    streams: ['storage'],
+    streams: [],
     layout: { L: 40, W: 8, items: [
       door(0, 3, 'Insulated door'),
       { x: 3.5, y: 0.3, w: 31, h: 3.6, label: '8 pallet bays × 2 high = 16 positions', kind: 'cold' },
@@ -133,7 +133,7 @@ export const MODULES = [
     lean: { containers: REEFER, refrigeration: 3000, electricalPlumbing: 3000 }, // used reefer set to −18 °C
     monthly: { energy: 850 },
     capacity: { frozenWeekly: 6000, frozenPallets: 14 },
-    streams: ['storage'],
+    streams: [],
     layout: { L: 40, W: 8, items: [
       door(0, 3, 'Freezer door'),
       { x: 3.5, y: 0.3, w: 28, h: 3.6, label: '7 pallet bays × 2 high = 14 positions', kind: 'frozen' },
@@ -150,7 +150,7 @@ export const MODULES = [
     lean: { containers: SHELL + 1500, structural: 2500 }, // used dry container with shelving
     monthly: { energy: 120 },
     capacity: { dryWeekly: 15000, dryPallets: 20 },
-    streams: ['storage'],
+    streams: [],
     layout: { L: 40, W: 8, items: [
       door(0, 3),
       { x: 3.5, y: 0.3, w: 36, h: 3.6, label: '9 pallet bays × 2 high', kind: 'dry' },
@@ -168,7 +168,7 @@ export const MODULES = [
     lean: { containers: REEFER, structural: 4000, refrigeration: 10000, electricalPlumbing: 3000 }, // used reefer, bulkheads, second evaporator
     monthly: { energy: 700 },
     capacity: { coldWeekly: 7000, frozenWeekly: 3000, dryWeekly: 6000, coldPallets: 6, frozenPallets: 5, dryPallets: 6 },
-    streams: ['storage'],
+    streams: [],
     layout: { L: 40, W: 8, items: [
       { x: 0, y: 0, w: 12, h: 8, label: 'Dry · door end · 6 positions', kind: 'dry' },
       { x: 12, y: 0, w: 0.5, h: 8, label: '', kind: 'wall' },
@@ -353,7 +353,6 @@ export const WHOLESALE_SEGMENTS = [
 export const STREAMS = {
   marketplace: 'Consignment: online sales',
   retail: 'Consignment: walk-in market',
-  storage: 'Storage rental',
   wholesale: 'Wholesale margin (restaurants, grocers, institutions)',
   onsite: 'On-site food production',
   processing: 'Processing services (kitchen rental)',
@@ -435,11 +434,6 @@ export const PARAMS = {
   contingencyPct: { group: 'site', label: 'Contingency', kind: 'pct', min: 0, max: 0.4, step: 0.01, default: 0.15, term: 'contingency' },
 
   // Service income
-  storageRentableShare: { group: 'income', label: 'Storage offered for rent', kind: 'pct', min: 0, max: 0.8, step: 0.05, default: 0.3, help: 'Share of pallet positions rented to producers and restaurants.' },
-  storageOccupancy: { group: 'income', label: 'Rented storage occupancy', kind: 'pct', min: 0, max: 1, step: 0.05, default: 0.7 },
-  storageRateCold: { group: 'income', label: 'Cold storage rent per pallet', kind: 'cad', min: 0, max: 200, step: 5, default: 45, unit: '/mo' },
-  storageRateFrozen: { group: 'income', label: 'Frozen storage rent per pallet', kind: 'cad', min: 0, max: 200, step: 5, default: 60, unit: '/mo' },
-  storageRateDry: { group: 'income', label: 'Dry storage rent per pallet', kind: 'cad', min: 0, max: 200, step: 5, default: 25, unit: '/mo' },
   kitchenHoursPerMonth: { group: 'income', label: 'Kitchen hours rented per kitchen', kind: 'count', min: 0, max: 400, step: 5, default: 60, unit: 'hr/mo' },
   kitchenRate: { group: 'income', label: 'Kitchen rental rate', kind: 'cad', min: 0, max: 100, step: 1, default: 35, unit: '/hr' },
 
@@ -484,7 +478,7 @@ export const SCENARIOS = [
     id: 'conservative', label: 'Conservative',
     blurb: 'A smaller first build, slow uptake, thinner margins, higher contingency.',
     modules: { fulfillment: 1, cold: 1, hydroponic: 0 },
-    overrides: { householdOrdersWeekly: 190, weeklySpend: 210, addressablePct: 0.25, aov: 65, storageOccupancy: 0.5, restaurantAccounts: 5, grocerAccounts: 1, contingencyPct: 0.2 },
+    overrides: { householdOrdersWeekly: 190, weeklySpend: 210, addressablePct: 0.25, aov: 65, restaurantAccounts: 5, grocerAccounts: 1, contingencyPct: 0.2 },
   },
   { id: 'base', label: 'Base', blurb: 'The default illustrative terminal and assumptions.', modules: {}, overrides: {} },
   {
@@ -492,25 +486,13 @@ export const SCENARIOS = [
     blurb: 'A larger terminal sized to stronger uptake and healthy commercial demand.',
     // The smallest build that clears every capacity flag at this demand.
     modules: { fulfillment: 3, cold: 3, frozen: 2, dry: 2, combined: 1, retail: 2, kitchen: 1 },
-    overrides: { householdOrdersWeekly: 840, weeklySpend: 250, addressablePct: 0.35, aov: 85, storageOccupancy: 0.85, restaurantAccounts: 15, restaurantWeekly: 350, grocerAccounts: 4, institutionAccounts: 1, contingencyPct: 0.1 },
+    overrides: { householdOrdersWeekly: 840, weeklySpend: 250, addressablePct: 0.35, aov: 85, restaurantAccounts: 15, restaurantWeekly: 350, grocerAccounts: 4, institutionAccounts: 1, contingencyPct: 0.1 },
   },
 ]
 
 export const scenarioAssumptions = id => ({ ...DEFAULTS, ...(SCENARIOS.find(s => s.id === id)?.overrides ?? {}) })
 // Each scenario also implies a terminal size, so switching scenarios changes the site plan too.
 export const scenarioModules = id => ({ ...DEFAULT_MODULES, ...(SCENARIOS.find(s => s.id === id)?.modules ?? {}) })
-
-// ── Network (Section H) ─────────────────────────────────────────────────────
-// One terminal per region. PEC is the pilot; the others are generic region
-// archetypes and none refers to a real or planned location.
-
-export const ARCHETYPES = [
-  { id: 'smallTown', label: 'Small agricultural region', population: 12000 },
-  { id: 'ruralCounty', label: 'Rural county', population: 30000 },
-  { id: 'regionalCentre', label: 'Regional centre & farmland', population: 65000 },
-]
-
-export const MAX_TERMINALS = 9
 
 // ── Glossary (tooltips) ─────────────────────────────────────────────────────
 
