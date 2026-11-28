@@ -396,12 +396,12 @@ export const PARAMS = {
   institutionAccounts: { group: 'wholesale', label: 'Institution accounts', kind: 'count', min: 0, max: 10, step: 1, default: 0, help: 'Schools, long-term care and hospitals. Procurement takes time, so none by default.' },
   institutionWeekly: { group: 'wholesale', label: 'Institution weekly order', kind: 'cad', min: 100, max: 10000, step: 50, default: 800 },
   wholesaleMarginPct: { group: 'wholesale', label: 'Terminal margin on wholesale', kind: 'pct', min: 0, max: 0.3, step: 0.01, default: 0.12, help: 'Share of each wholesale sale the terminal keeps; the rest goes to producers.' },
-  wholesalePackMinutes: { group: 'wholesale', label: 'Packing time per wholesale order', kind: 'minutes', min: 0, max: 60, step: 1, default: 15, help: 'Wholesale orders are larger; each is delivered.' },
+  wholesalePackMinutes: { group: 'wholesale', label: 'Packing time per wholesale order', kind: 'minutes', min: 0, max: 60, step: 1, default: 5, help: 'Wholesale orders are larger; each is delivered.' },
 
   // Labour
   coreStaffHours: { group: 'labour', label: 'Core operations hours', kind: 'count', min: 0, max: 200, step: 1, default: 10, unit: 'hr/wk', help: 'The standing work that does not grow with each order: scheduling producer drop-offs, keeping the online store and inventory current, answering customers and bookkeeping. Packing, module staff and drivers are counted separately.' },
-  wageHourly: { group: 'labour', label: 'Loaded hourly wage', kind: 'cad', min: 15, max: 50, step: 0.5, default: 25, unit: '/hr' },
-  packMinutesPerOrder: { group: 'labour', label: 'Packing time per online order', kind: 'minutes', min: 0, max: 30, step: 0.5, default: 6, help: 'Variable labour for each marketplace order.' },
+  wageHourly: { group: 'labour', label: 'Loaded hourly wage', kind: 'cad', min: 15, max: 50, step: 0.5, default: 22, unit: '/hr' },
+  packMinutesPerOrder: { group: 'labour', label: 'Packing time per online order', kind: 'minutes', min: 0, max: 30, step: 0.5, default: 2, help: 'Variable labour for each marketplace order.' },
 
   // Delivery
   deliveryShare: { group: 'delivery', label: 'Online orders delivered', kind: 'pct', min: 0, max: 1, step: 0.05, default: 0.5, help: 'The rest are picked up.' },
