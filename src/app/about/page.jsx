@@ -12,6 +12,13 @@ export const metadata = {
 // Keep this list current as new coverage comes in — most recent first.
 const PRESS_MENTIONS = [
   {
+    outlet: "County 99.3 FM",
+    title: "Back on County FM",
+    date: "November 26, 2026",
+    type: "Radio",
+    url: "https://www.993countyfm.ca/podcast/?source=69473&mp3=podcast.993countyfm.ca:8000/Archive/CountyFM-Archive_2026-11-26_Thu_13.mp3",
+  },
+  {
     outlet: "Picton Farmers Market",
     title: "County Farm Collective pop-up at the Picton Farmers Market",
     date: "October 18, 2026",

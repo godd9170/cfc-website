@@ -98,6 +98,36 @@ export default function LandingPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-[#e2d8ca] bg-[#fffdf8] p-6 shadow-[0_8px_24px_rgba(63,50,40,0.06)]">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#8a7b69]">
+              Back on the Air
+            </p>
+            <h3 className="mb-2 flex items-center gap-2 text-base font-semibold text-[#3F3228]">
+              Heard again on
+              <img src="/cfm.svg" alt="County 99.3 FM" className="h-5 w-auto" />
+            </h3>
+            <p className="mb-3 text-sm leading-6 text-[#5f5244]">
+              We returned to County 99.3 FM on November 26, 2026 for another
+              conversation about the collective.
+            </p>
+            <audio
+              controls
+              preload="metadata"
+              src="/cfm-segment-2026-11.mp3"
+              className="mb-3 h-8 w-full"
+            >
+              Your browser does not support the audio element.
+            </audio>
+            <a
+              href="https://www.993countyfm.ca/podcast/?source=69473&mp3=podcast.993countyfm.ca:8000/Archive/CountyFM-Archive_2026-11-26_Thu_13.mp3"
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm font-medium text-[#2F5D50] hover:underline"
+            >
+              Full show →
+            </a>
+          </div>
+
+          <div className="rounded-2xl border border-[#e2d8ca] bg-[#fffdf8] p-6 shadow-[0_8px_24px_rgba(63,50,40,0.06)]">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#8a7b69]">
               Out in the Community
             </p>
             <h3 className="mb-2 text-base font-semibold text-[#3F3228]">
