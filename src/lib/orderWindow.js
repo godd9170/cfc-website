@@ -13,6 +13,14 @@ export const OPENS_LABEL = 'Sunday at noon'
 export const CLOSES_LABEL = 'Tuesday at 2pm'
 export const SHOP_URL = 'https://cfc.localline.ca'
 
+// Holiday break: no deliveries Dec 24 or Dec 31. The last window of the year
+// (Dec 13–15) is for Dec 17 delivery; ordering reopens Sunday, January 3 at
+// noon for the first delivery of 2027. Times are Toronto (EST, UTC-5).
+const BREAK_START = Date.parse('2026-12-15T19:00:00Z') // Tue Dec 15, 2pm
+const BREAK_END = Date.parse('2027-01-03T17:00:00Z') // Sun Jan 3, noon
+const LAST_WINDOW_START = Date.parse('2026-12-13T17:00:00Z') // Sun Dec 13, noon
+export const REOPENS_LABEL = 'Sunday, January 3 at noon'
+
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 // Minutes (fractional) since Sunday 00:00 in Toronto time.
@@ -43,13 +51,31 @@ export function getWeekProgress(now = new Date()) {
   return weekMinutes(now) / MINUTES_PER_WEEK
 }
 
+// { isOpen, minutesLeft, opensLabel, isHolidayBreak, isLastBeforeBreak }
+// minutesLeft counts down to closing while open, otherwise to the next opening.
 export function getOrderWindow(now = new Date()) {
+  const t = now.getTime()
+  if (t >= BREAK_START && t < BREAK_END) {
+    return {
+      isOpen: false,
+      minutesLeft: (BREAK_END - t) / 60000,
+      opensLabel: REOPENS_LABEL,
+      isHolidayBreak: true,
+      isLastBeforeBreak: false,
+    }
+  }
   const m = weekMinutes(now)
   const isOpen = m >= OPEN_AT && m < CLOSE_AT
   const minutesLeft = isOpen
     ? CLOSE_AT - m
     : (OPEN_AT - m + MINUTES_PER_WEEK) % MINUTES_PER_WEEK
-  return { isOpen, minutesLeft }
+  return {
+    isOpen,
+    minutesLeft,
+    opensLabel: OPENS_LABEL,
+    isHolidayBreak: false,
+    isLastBeforeBreak: t >= LAST_WINDOW_START && t < BREAK_START,
+  }
 }
 
 // "1 day 4 hrs", "3 hrs 12 min", "8 min"

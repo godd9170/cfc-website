@@ -4,8 +4,8 @@ import EmailCTA from './EmailCTA'
 import {
   useOrderWindow,
   formatDuration,
-  OPENS_LABEL,
   CLOSES_LABEL,
+  OPENS_LABEL,
   SHOP_URL,
 } from '../lib/orderWindow'
 
@@ -35,7 +35,9 @@ export function OrderOpenBar() {
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-6 py-2 text-sm">
         <span className="flex items-center gap-2 font-semibold">
           <LiveDot />
-          Ordering is open now
+          {win.isLastBeforeBreak
+            ? 'Last orders before our holiday break'
+            : 'Ordering is open now'}
         </span>
         <span className="text-[#d6e6de]">
           Closes {CLOSES_LABEL} · {formatDuration(win.minutesLeft)} left
@@ -59,16 +61,27 @@ export function HeroActions() {
       {win?.isOpen && (
         <div className="mb-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#2F5D50]/30 bg-[#e6f2ec] px-4 py-2 text-sm text-[#2F5D50]">
           <LiveDot />
-          <span className="font-semibold">Ordering is open now!</span>
+          <span className="font-semibold">
+            {win.isLastBeforeBreak
+              ? 'Last orders before our holiday break!'
+              : 'Ordering is open now!'}
+          </span>
           <span>
             Closes {CLOSES_LABEL} ({formatDuration(win.minutesLeft)} left)
           </span>
         </div>
       )}
-      {win && !win.isOpen && (
+      {win?.isHolidayBreak && (
+        <div className="mb-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#e8b04a]/50 bg-[#fffbf0] px-4 py-2 text-sm text-[#5f5244]">
+          <span aria-hidden="true">❄️</span>
+          <span className="font-semibold text-[#3F3228]">Closed for the holidays</span>
+          <span>Ordering reopens {win.opensLabel}</span>
+        </div>
+      )}
+      {win && !win.isOpen && !win.isHolidayBreak && (
         <div className="mb-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#c8bca9] bg-[#fffdf8] px-4 py-2 text-sm text-[#5f5244]">
           <span className="h-2.5 w-2.5 rounded-full bg-[#c8bca9]" aria-hidden="true" />
-          <span className="font-semibold text-[#3F3228]">Ordering opens {OPENS_LABEL}</span>
+          <span className="font-semibold text-[#3F3228]">Ordering opens {win.opensLabel}</span>
           <span>(in {formatDuration(win.minutesLeft)})</span>
         </div>
       )}
@@ -90,7 +103,7 @@ export function HeroActions() {
   )
 }
 
-function DiscountStrip({ isOpen }) {
+function DiscountStrip({ isOpen, opensLabel }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#e8b04a]/40 bg-[#fffbf0] px-6 py-4 shadow-[0_4px_16px_rgba(63,50,40,0.06)]">
       <div className="flex items-center gap-3">
@@ -103,7 +116,7 @@ function DiscountStrip({ isOpen }) {
           </span>{' '}
           {isOpen
             ? 'at checkout for 10% off your first order.'
-            : `for 10% off your first order when ordering opens ${OPENS_LABEL}.`}
+            : `for 10% off your first order when ordering opens ${opensLabel}.`}
         </p>
       </div>
       {isOpen && (
@@ -125,10 +138,11 @@ function DiscountStrip({ isOpen }) {
 export function OrderFlow() {
   const win = useOrderWindow()
   const isOpen = win?.isOpen ?? false
+  const opensLabel = win?.opensLabel ?? OPENS_LABEL
 
   const discount = (
     <section key="discount" className="mx-auto w-full max-w-6xl px-6 pb-6">
-      <DiscountStrip isOpen={isOpen} />
+      <DiscountStrip isOpen={isOpen} opensLabel={opensLabel} />
     </section>
   )
   const newsletter = (
@@ -141,7 +155,9 @@ export function OrderFlow() {
         heading={
           isOpen
             ? 'Get the weekly harvest update'
-            : `Ordering opens ${OPENS_LABEL} — get a reminder`
+            : win?.isHolidayBreak
+              ? `We're on holiday break until ${opensLabel} — get a reminder`
+              : `Ordering opens ${opensLabel} — get a reminder`
         }
         subheading={NEWSLETTER_SUBHEADING}
       />
