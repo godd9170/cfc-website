@@ -98,6 +98,33 @@ export default function LandingPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-[#e2d8ca] bg-[#fffdf8] p-6 shadow-[0_8px_24px_rgba(63,50,40,0.06)]">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#8a7b69]">
+              Holiday Hours
+            </p>
+            <h3 className="mb-2 text-base font-semibold text-[#3F3228]">
+              Taking a break for the holidays
+            </h3>
+            <p className="mb-3 text-sm leading-6 text-[#5f5244]">
+              We won&apos;t be delivering on{" "}
+              <span className="font-medium text-[#3F3228]">December 24</span> or{" "}
+              <span className="font-medium text-[#3F3228]">December 31</span>{" "}
+              so our farmers and team can spend the holidays with their families.
+            </p>
+            <p className="text-sm leading-6 text-[#5f5244]">
+              The last orders of the year will be for{" "}
+              <span className="font-medium text-[#3F3228]">
+                delivery on December 17
+              </span>
+              . Ordering reopens{" "}
+              <span className="font-medium text-[#3F3228]">
+                Sunday, January 3 at noon
+              </span>
+              . Thank you for supporting local farms this year, and happy
+              holidays!
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-[#e2d8ca] bg-[#fffdf8] p-6 shadow-[0_8px_24px_rgba(63,50,40,0.06)]">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#8a7b69]">
               Back on the Air
             </p>
             <h3 className="mb-2 flex items-center gap-2 text-base font-semibold text-[#3F3228]">
